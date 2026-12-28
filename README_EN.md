@@ -1,42 +1,44 @@
+<!-- In README_EN.md (English) -->
 🇺🇸 **Read this in English** | 🇪🇸 [Leer en Español](README.md)
 
 # 🇨🇴 FitBoxGo: Optimize Strength with Precision
 
-**FitBoxGo** is the definitive tool for athletes seeking to eliminate guesswork in strength training. Designed to centralize progress, the application automates the most complex gym calculations to allow total focus on lifting.
+**FitBoxGo** is the ultimate tool for athletes looking to eliminate guesswork in strength training. Designed to centralize progress, the app automates the most complex gym calculations so you can stay focused on lifting.
 
 ---
 
 ### 🚀 Key Features
 
-* **Intelligent 1RM Management:** Precise One-Repetition Maximum calculation based on current lifts.
-* **Dynamic Plate Calculator:** Advanced algorithm that calculates the exact plate distribution based on the user's actual inventory (configuration via *checkboxes*).
-* **Bidirectional Plate Calculator (Kg/Lb):** Exact indication of the plates needed for the barbell. Compatible with **Kilograms** and **Pounds**, adapting to any equipment.
-* **Firebase Remote Config:** Remote control system to force version updates and deploy configurations in real-time.
-* **WOD Benchmarks:** Performance tracking module for *Workouts of the Day* with level categorization (**RX, Intermediate, Scaled**) and support for time or repetition metrics.
-* **Cloud Sync:** Event-driven architecture with Firestore for a consistent experience between Android and iOS.
+- **Smart 1RM Management:** Accurate One-Rep Max calculation based on current lifts.
+- **Dynamic Plate Calculator:** Advanced algorithm that computes exact plate loading based on the user's real inventory (configured via *checkboxes*).
+- **Bidirectional Plate Calculator (Kg/Lb):** Exact barbell plate breakdown compatible with **Kilograms** and **Pounds**, adapting to any equipment setup.
+- **Training Timers:** Production timer module for strength and conditioning sessions (start/pause/reset controls and interval tracking).
+- **Firebase Remote Config:** Remote control system to enforce version updates and roll out configuration changes in real time.
+- **WOD Benchmarks:** Performance tracking module for *Workouts of the Day* with level categorization (**RX, Intermediate, Scaled**) and support for time or rep metrics.
+- **Cloud Sync:** Event-driven Firestore architecture for a consistent experience across Android and iOS.
 > **FitBoxGo. Activate your best version.**
 
 ---
 ### 🎥 Demo: Feature Walkthrough
 
-To facilitate immediate visualization of the user flow, I share these integrated short walkthroughs:
+For a quick look at the user flow, here are short embedded walkthroughs:
 
-| Part 1: RM and Calculator | Part 2: Sync and WODs |
+| Part 1: 1RM & Calculator | Part 2: Sync & WODs |
 | :---: | :---: |
 | ![Demo Part 1](https://github.com/user-attachments/assets/2c213f51-27bb-4f7c-a700-ae9629814a4e) | ![Demo Part 2](https://github.com/user-attachments/assets/38d15b9e-7900-4500-aa5c-b0e49c01e876) |
 
 
-### 🛠️ Architecture and Tech Stack
+### 🛠️ Architecture & Tech Stack
 
-#### **MVI (Model-View-Intent) Architecture**
-Implementation of a unidirectional data flow to ensure a predictable and highly testable UI.
+#### **MVI Architecture (Model-View-Intent)**
+Unidirectional data flow implementation to guarantee a predictable, highly testable UI.
 
-* **Data Layer:** Contains implementations of Firebase services (Authentication, Firestore/Storage, Remote Config).
-* **Domain Layer:** Contains business logic, including the plate calculation engine and WOD validation rules.
-* **Remote Config Integration:** Implementation of a reactive listener service that compares versions and triggers update alerts via native dialogs.
-* **Design System:** Modular library in **Compose Multiplatform** that manages both the Dynamic Onboarding and theme adaptability (Light/Dark Mode).
+- **Data Layer:** Firebase service implementations (Authentication, Firestore/Storage, Remote Config).
+- **Domain Layer:** Business logic, including the plate calculation engine, timer logic, and WOD validation rules.
+- **Remote Config Integration:** Reactive listener service that compares versions and triggers update alerts via native dialogs.
+- **Design System:** Modular **Compose Multiplatform** library managing both dynamic Onboarding and theme adaptability (Light/Dark Mode).
 
-To ensure that **FitBoxGo** is scalable and robust, a cutting-edge architecture has been implemented that separates business logic from the user interface.
+To ensure **FitBoxGo** stays scalable and robust, it uses a multi-layered architecture that separates business logic from the UI.
 
 ---
 
@@ -46,37 +48,44 @@ To ensure that **FitBoxGo** is scalable and robust, a cutting-edge architecture 
 
 ---
 
+
 ### 🏗️ Multi-modular Structure
 
-The application uses a modularized architecture to maximize reusability and maintainability:
+The app uses a modularized architecture to maximize code reuse, scalability, and maintainability:
 
-* **`:domain` (The Core):** Pure business logic and calculation algorithms (RM, plates). 100% native Kotlin.
-* **`:data`:** Data management. Includes `:service` (Firebase Cloud) and `:local` (Persistence).
-* **`:features`:** Independent modules by functionality (Login, Dashboard, Records).
-* **`:presentation`:** Reactive view logic under the MVI pattern.
-* **`:design-system`:** Custom visual library in **Compose Multiplatform** for total consistency. Includes the dynamic onboarding engine.
-* **`:navigation`:** Decoupled flow management between screens.
-* **`:di`:** Centralized dependency injection with **Koin**.
-* **`:app-android` / `:app-ios`:** Native entry points for each platform.
+- **`:core` (Cross-cutting foundation):**
+  - **`:core:analytics`:** Product events and telemetry.
+  - **`:core:crashlytics`:** Production crash reporting and diagnostics.
+  - **`:core:ui`:** Shared UI components and interface utilities.
+  - **`:core:testing`:** Helpers, fakes, and utilities for unit and state tests.
+  - **`:core:permissions`:** Unified permission handling with platform interoperability.
+- **`:domain` (The Core):** Pure business logic and calculation algorithms (1RM, plates, timers). 100% native Kotlin.
+- **`:data`:** Data management. Includes `:service` (Firebase Cloud) and `:local` (Persistence).
+- **`:features`:** Independent modules per feature (Login, Dashboard, Records, Timers).
+- **`:presentation`:** Reactive view logic following the MVI pattern.
+- **`:design-system`:** Custom **Compose Multiplatform** visual library for end-to-end consistency, including the dynamic Onboarding engine.
+- **`:navigation`:** Decoupled flow management between screens.
+- **`:di`:** Centralized dependency injection with **Koin**.
+- **`:app-android` / `:app-ios`:** Native entry points for each platform.
 
 ---
 
 ### 🛠️ Key Technologies
 
-* **Compose Multiplatform (CMP):** 100% shared UI with native performance on Android and iOS.
-* **Native Theme Support:** Dynamic detection of **Dark Mode / Light Mode** via the `:design-system`.
-* **Kotlin Multiplatform (KMP):** Shared business logic and models.
-* **Firebase Ecosystem:** Authentication (Google Login), Cloud Firestore (Real-time DB), and Remote Config.
-* **Koin:** Lightweight DI optimized for multiplatform projects.
-* **Coroutines and Flow:** Asynchronous reactivity engine for a fluid interface.
+- **Compose Multiplatform (CMP):** 100% shared UI with native performance on Android and iOS.
+- **Native Theme Support:** Dynamic **Dark Mode / Light Mode** detection via `:design-system`.
+- **Kotlin Multiplatform (KMP):** Shared business logic and models.
+- **Firebase Ecosystem:** Authentication (Google Login), Cloud Firestore (Real-time DB), and Remote Config.
+- **Koin:** Lightweight DI optimized for cross-platform projects.
+- **Coroutines & Flow:** Asynchronous reactivity engine for a smooth UI.
 
-> *"Thanks to CMP, the design system maintains the tactile behavior and native performance of each operating system."*
+> *"Thanks to CMP, the design system preserves native touch behavior and performance on every operating system."*
 
 ---
 
 ### 🚀 Availability
 
-**FitBoxGo** Focused on the fitness athlete community in **Colombia** 🇨🇴.
+**FitBoxGo** focused on the fitness athlete community in **Colombia** 🇨🇴.
 
 [![App Store](https://img.shields.io/badge/App_Store-Download-007AFF?style=for-the-badge&logo=apple&logoColor=white)](https://apps.apple.com/app/fitboxgo/id6761392693)
 
@@ -85,7 +94,7 @@ The application uses a modularized architecture to maximize reusability and main
 ---
 
 ### ⚖️ Legal & Copyright
-This repository is a **Technical Showcase**. The source code, design, and visual assets of **FitBoxGo** are the intellectual property of **Jaime Valencia**. Reproduction, distribution, or partial/total use of the material displayed is prohibited without prior authorization.
+This repository is a **Technical Showcase**. The source code, design, and visual assets of **FitBoxGo** are the intellectual property of **Jaime Valencia**. Reproduction, distribution, or full/partial use of the material is prohibited without prior authorization.
 
 *© 2026 FitBoxGo. All rights reserved.*
 
@@ -97,4 +106,4 @@ This repository is a **Technical Showcase**. The source code, design, and visual
 [![Instagram](https://img.shields.io/badge/Instagram-E4405F?style=for-the-badge&logo=instagram&logoColor=white)](https://www.instagram.com/javalenciab90)
 [![Email](https://img.shields.io/badge/Email-D14836?style=for-the-badge&logo=gmail&logoColor=white)](mailto:javalenciab90@gmail.com)
 
-**Jaime Valencia** *Mobile Software Developer | Android & Compose Multiplatform*
+**Jaime Valencia** *Mobile Software Developer | Android & Compose Multiplatform*.
