@@ -25,7 +25,7 @@ Para facilitar la visualización inmediata del flujo de usuario, comparto estos 
 
 | Parte 1: RM | Parte 2: Calculadora | Parte 3: Timesrs | Parte 4: Benchmarks Wods |
 | :---: | :---: | :---: | :---: |
-| ![Demo Part 1](https://github.com/user-attachments/assets/fdc26b90-eef1-46d1-802d-be40ab2214e6) | ![Demo Part 2](https://github.com/user-attachments/assets/0e609fdd-2fb1-4731-8659-c7edde3e3007) | ![Demo Part 3](https://github.com/user-attachments/assets/40d2f3ba-3dc1-41ee-9007-6802ae1793b6) | ![Demo Part 4](https://github.com/user-attachments/assets/fdc26b90-eef1-46d1-802d-be40ab2214e6) |
+| ![Demo Part 1](https://github.com/user-attachments/assets/fdc26b90-eef1-46d1-802d-be40ab2214e6) | ![Demo Part 2](https://github.com/user-attachments/assets/0e609fdd-2fb1-4731-8659-c7edde3e3007) | ![Demo Part 3](https://github.com/user-attachments/assets/40d2f3ba-3dc1-41ee-9007-6802ae1793b6) | ![Demo Part 4](https://github.com/user-attachments/assets/ab534e2b-0f51-45c2-aaed-0e874e941a6d) |
 
 ### 🛠️ Arquitectura y Stack Tecnológico
 
